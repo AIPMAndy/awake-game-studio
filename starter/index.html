@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>星灯守夜 · Star Lantern — 60 秒一局的星火收集小游戏</title>
+<meta id="metaDesc" name="description" content="星灯守夜 Star Lantern：60 秒一局，拖动收星火、躲雾灵。打开即玩，无需注册。">
+<meta name="author" content="AI酋长Andy">
+<meta name="theme-color" content="#07120f">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:title" content="星灯守夜 · Star Lantern">
+<meta property="og:description" content="星灯守夜 Star Lantern：60 秒一局，拖动收星火、躲雾灵。打开即玩，无需注册。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="星灯守夜 · Star Lantern">
+<meta name="twitter:description" content="星灯守夜 Star Lantern：60 秒一局，拖动收星火、躲雾灵。打开即玩，无需注册。">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="site.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-text"><strong data-i18n="brand">星灯守夜</strong><small data-i18n="brandSub">Awake Games Starter</small></span>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="ghost-btn" id="btnSound" aria-label="声音">♪</button>
+      <button type="button" class="ghost-btn" id="btnLang" aria-label="Language">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="screenMenu" class="screen">
+      <p class="eyebrow" data-i18n="eyebrow">60 秒一局 · 打开即玩</p>
+      <h1 id="gameTitle" data-i18n="title">星灯守夜</h1>
+      <p class="lead" data-i18n="lead">你是夜色里最后一盏星灯。移动、收星火、躲雾灵，撑过 60 秒。</p>
+      <ul class="howto">
+        <li><span>1</span><p data-i18n="how1">拖动或 WASD 移动星灯</p></li>
+        <li><span>2</span><p data-i18n="how2">碰到金色星火自动收集，连击越高分越高</p></li>
+        <li><span>3</span><p data-i18n="how3">别碰紫色雾灵，三颗心用完就结束</p></li>
+      </ul>
+      <div class="cta-row">
+        <button type="button" class="primary-btn" id="btnStart" data-i18n="start">开始游戏</button>
+        <button type="button" class="secondary-btn" id="btnDaily" data-i18n="daily">今日挑战</button>
+      </div>
+      <p class="best" id="bestLine" data-i18n="best">最佳成绩：0</p>
+    </section>
+
+    <section id="screenGame" class="screen game" hidden>
+      <div class="hud">
+        <div class="hud-item"><small data-i18n="hudTime">时间</small><strong id="hudTime">60.0</strong></div>
+        <div class="hud-item"><small data-i18n="hudScore">得分</small><strong id="hudScore">0</strong></div>
+        <div class="hud-item"><small data-i18n="hudCombo">连击</small><strong id="hudCombo">×1</strong></div>
+        <div class="hud-item"><small data-i18n="hudHearts">生命</small><strong id="hudHearts" aria-label="生命">♥♥♥</strong></div>
+      </div>
+      <div class="stage-wrap">
+        <canvas id="game" aria-label="游戏画面"></canvas>
+        <button type="button" class="pause-btn" id="btnPause" aria-label="暂停">Ⅱ</button>
+      </div>
+      <p class="hint" data-i18n="hint">手机：按住屏幕任意处拖动 · 电脑：WASD / 方向键 · P 暂停</p>
+    </section>
+
+    <section id="screenResult" class="screen result" hidden>
+      <p class="eyebrow" id="resultBadge">—</p>
+      <h2 id="resultTitle" data-i18n="win">守夜成功</h2>
+      <div class="score-big" id="resultScore">0</div>
+      <p class="best" id="resultBest"></p>
+      <dl class="breakdown" id="resultBreakdown"></dl>
+      <div class="cta-row">
+        <button type="button" class="primary-btn" id="btnAgain" data-i18n="again">再来一局</button>
+        <button type="button" class="secondary-btn" id="btnShare" data-i18n="share">复制挑战文案</button>
+      </div>
+      <button type="button" class="text-btn" id="btnHome" data-i18n="home">返回大厅</button>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <div id="brandStrip" class="brand-strip" hidden></div>
+    <p class="foot-note" data-i18n="footNote">进度只保存在本机浏览器，不收集个人信息。</p>
+  </footer>
+
+  <div id="overlayPause" class="overlay" hidden>
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+      <h2 id="pauseTitle" data-i18n="paused">已暂停</h2>
+      <div class="cta-row">
+        <button type="button" class="primary-btn" id="btnResume" data-i18n="resume">继续</button>
+        <button type="button" class="secondary-btn" id="btnQuit" data-i18n="quit">结束本局</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</div>
+
+<script src="brand.config.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>

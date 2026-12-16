@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#12352c"/>
+      <stop offset=".55" stop-color="#0a1a16"/>
+      <stop offset="1" stop-color="#050b09"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".46" r=".5">
+      <stop offset="0" stop-color="#ffc857" stop-opacity=".55"/>
+      <stop offset=".55" stop-color="#ffc857" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#ffc857" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3c9"/>
+      <stop offset=".5" stop-color="#ffc857"/>
+      <stop offset="1" stop-color="#ff9d3c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <circle cx="256" cy="238" r="212" fill="url(#glow)"/>
+  <!-- lantern hook -->
+  <path d="M256 52c-20 0-34 14-34 32h18c0-9 7-15 16-15s16 6 16 15h18c0-18-14-32-34-32z" fill="#3fd9a6"/>
+  <path d="M256 84v34" stroke="#3fd9a6" stroke-width="12" stroke-linecap="round"/>
+  <!-- star body -->
+  <path d="M256 112l38 92 100 14-74 70 20 100-84-52-84 52 20-100-74-70 100-14z" fill="url(#gold)"/>
+  <!-- inner flame -->
+  <path d="M256 198c-26 30-38 50-38 72a38 38 0 0 0 76 0c0-22-12-42-38-72z" fill="#0a1a16" opacity=".82"/>
+  <path d="M256 236c-12 15-18 26-18 38a18 18 0 0 0 36 0c0-12-6-23-18-38z" fill="#ffe9a8"/>
+</svg>

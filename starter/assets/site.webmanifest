@@ -1,0 +1,12 @@
+{
+  "name": "星灯守夜 · Star Lantern",
+  "short_name": "星灯守夜",
+  "description": "60 秒一局：移动、收星火、躲雾灵。打开即玩。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#07120f",
+  "theme_color": "#07120f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
